@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ecommerce – Online Shopping</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--blue:#2563eb;--blue2:#7c3aed;--yellow:#ffd60a;--orange:#ff6a1a;--orange2:#ff9a3c;--bg:#f4f6fb;--card:#fff;--text:#16192c;--muted:#7a8199;--line:#e7eaf3;--green:#16a34a;--chip:#eef2ff;--shadow:0 6px 24px rgba(37,52,120,.08);--shadow2:0 16px 40px rgba(37,52,120,.18)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1020;--card:#181b30;--text:#eef0fb;--muted:#9aa1be;--line:#2a2e4a;--green:#4ade80;--chip:#23274a;--shadow:0 6px 24px rgba(0,0,0,.35);--shadow2:0 16px 40px rgba(0,0,0,.55)}}
+:root[data-theme="dark"]{--bg:#0e1020;--card:#181b30;--text:#eef0fb;--muted:#9aa1be;--line:#2a2e4a;--green:#4ade80;--chip:#23274a;--shadow:0 6px 24px rgba(0,0,0,.35);--shadow2:0 16px 40px rgba(0,0,0,.55)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Poppins,Roboto,Arial,sans-serif;font-size:14px;line-height:1.45}
+a{color:inherit;text-decoration:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#2d3fd8;z-index:20}
+header{background:linear-gradient(100deg,#2563eb,#5b3df0 60%,#7c3aed);position:sticky;top:env(safe-area-inset-top,0px);z-index:19;color:#fff;box-shadow:0 4px 20px rgba(60,50,200,.35)}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 16px}
+.logo{font-weight:800;font-size:24px;line-height:1;letter-spacing:-.5px}
+.logo i{font-style:normal;color:var(--yellow)}
+.logo small{display:block;font-size:10px;font-weight:500;opacity:.85;letter-spacing:.4px;margin-top:2px}
+.logo small b{color:var(--yellow)}
+.search{flex:1;display:flex;max-width:580px;background:#fff;border-radius:999px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.search input{flex:1;border:0;padding:11px 18px;font:inherit;outline:none;color:#16192c;min-width:0;background:transparent}
+.search button{border:0;background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;padding:0 20px;font-size:16px;cursor:pointer}
+.login{background:#fff;color:var(--blue);font-weight:600;padding:8px 26px;border-radius:999px;transition:transform .2s}
+.login:hover{transform:translateY(-2px)}
+.nav a.link{font-weight:500;white-space:nowrap;opacity:.95}
+.cart{position:relative}
+.cart b{position:absolute;top:-8px;right:-14px;min-width:18px;height:18px;border-radius:9px;background:var(--yellow);color:#16192c;font-size:11px;display:flex;align-items:center;justify-content:center;padding:0 4px;transition:transform .25s}
+.cart b.pop{transform:scale(1.5)}
+.cats{max-width:1200px;margin:14px auto 0;padding:0 8px}
+.cats div{display:flex;gap:10px;overflow-x:auto;padding:6px 8px 10px;scrollbar-width:none}
+.cat{flex:0 0 auto;text-align:center;font-weight:500;font-size:13px;padding:10px 16px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);min-width:88px;transition:transform .2s,background .2s,color .2s}
+.cat span{display:block;font-size:28px;margin-bottom:2px}
+.cat:hover{transform:translateY(-4px);background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff}
+main{max-width:1200px;margin:0 auto;padding:0 16px}
+.banner{height:280px;border-radius:24px;overflow:hidden;position:relative;box-shadow:var(--shadow2)}
+.slides{display:flex;width:300%;height:100%;animation:slide 15s infinite}
+.slide{flex:1;display:flex;align-items:center;justify-content:space-between;padding:0 7%;color:#fff;position:relative;overflow:hidden}
+.slide::before,.slide::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}
+.slide::before{width:320px;height:320px;right:-60px;top:-110px}
+.slide::after{width:200px;height:200px;left:38%;bottom:-100px}
+.slide>*{position:relative;z-index:1}
+.tag{display:inline-block;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);padding:4px 14px;border-radius:999px;font-size:12px;font-weight:600;margin-bottom:12px;letter-spacing:.5px}
+.slide h2{margin:0 0 8px;font-size:clamp(24px,4.6vw,46px);font-weight:800;letter-spacing:-1px;line-height:1.1}
+.slide p{margin:0 0 18px;font-size:clamp(13px,2vw,18px);opacity:.95}
+.slide .btn{display:inline-block;background:#fff;color:#16192c;padding:11px 28px;font-weight:700;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.2);transition:transform .2s}
+.slide .btn:hover{transform:translateY(-2px) scale(1.03)}
+.slide .big{font-size:clamp(70px,14vw,150px);filter:drop-shadow(0 14px 22px rgba(0,0,0,.3));animation:float 3.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(-4deg)}}
+.s1{background:linear-gradient(120deg,#2563eb,#7c3aed 70%,#c026d3)}
+.s2{background:linear-gradient(120deg,#e11d48,#ff6a1a 80%)}
+.s3{background:linear-gradient(120deg,#0d9488,#22c55e 85%)}
+@keyframes slide{0%,28%{transform:translateX(0)}33%,61%{transform:translateX(-33.333%)}66%,95%{transform:translateX(-66.666%)}100%{transform:translateX(0)}}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}
+.perks div{background:var(--card);padding:16px;border-radius:18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;font-weight:600}
+.perks span{font-size:24px;width:46px;height:46px;border-radius:14px;background:var(--chip);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.perks small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+section.box{margin-top:34px}
+.box h3{margin:0 0 16px;font-size:22px;font-weight:700;display:flex;justify-content:space-between;align-items:center;letter-spacing:-.3px}
+.box h3::before{content:"";width:5px;height:24px;border-radius:3px;background:linear-gradient(var(--blue),var(--blue2));margin-right:10px}
+.box h3 em{font-style:normal;flex:1}
+.box h3 a{background:var(--chip);color:var(--blue);font-size:12px;font-weight:600;padding:8px 18px;border-radius:999px;transition:background .2s,color .2s}
+.box h3 a:hover{background:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.p{background:var(--card);padding:14px;border-radius:20px;box-shadow:var(--shadow);transition:box-shadow .25s,transform .25s;position:relative;display:flex;flex-direction:column}
+.p:hover{box-shadow:var(--shadow2);transform:translateY(-6px)}
+.badge{position:absolute;top:12px;left:12px;z-index:1;background:linear-gradient(135deg,var(--orange),#e11d48);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px}
+.heart{position:absolute;top:10px;right:10px;z-index:1;width:30px;height:30px;border:0;border-radius:50%;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer;font-size:14px;color:var(--muted)}
+.heart.on{color:#e11d48}
+.img{height:140px;display:flex;align-items:center;justify-content:center;font-size:76px;border-radius:14px;margin-bottom:12px;background:radial-gradient(circle at 50% 40%,var(--card),var(--chip));transition:transform .3s}
+.p:hover .img{transform:scale(1.06)}
+.p h4{margin:0;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p .off{color:var(--green);font-weight:600;font-size:12px;margin:3px 0 6px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto}
+.p .price{font-weight:700;font-size:16px}
+.p .price s{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.rate{background:var(--green);color:#fff;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px}
+.add{margin-top:12px;width:100%;border:0;background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;padding:10px;font:inherit;font-weight:600;cursor:pointer;border-radius:12px;box-shadow:0 6px 14px rgba(255,106,26,.35);transition:transform .15s,filter .2s}
+.add:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.add:active{transform:scale(.97)}
+.promo{margin-top:34px;border-radius:24px;padding:30px;background:linear-gradient(120deg,#16192c,#2a2f6b);color:#fff;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;box-shadow:var(--shadow2)}
+.promo h3{margin:0;font-size:24px}
+.promo p{margin:4px 0 0;opacity:.8}
+.promo form{display:flex;background:#fff;border-radius:999px;overflow:hidden;flex:1;max-width:420px;min-width:240px}
+.promo input{flex:1;border:0;padding:12px 18px;font:inherit;outline:none;min-width:0;color:#16192c}
+.promo button{border:0;background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;font:inherit;font-weight:600;padding:0 22px;cursor:pointer}
+footer{background:#0f1226;color:#fff;margin-top:40px;padding:40px 16px 44px;border-radius:32px 32px 0 0}
+footer .in{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px}
+footer h5{margin:0 0 10px;color:var(--yellow);font-size:12px;font-weight:600;letter-spacing:1px}
+footer a{display:block;font-size:13px;margin:7px 0;color:#c4c9e2;transition:color .2s,transform .2s}
+footer a:hover{color:#fff;transform:translateX(4px)}
+.copy{max-width:1200px;margin:28px auto 0;padding-top:16px;border-top:1px solid #272c52;font-size:13px;color:#9aa1be}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:#16192c;color:#fff;padding:12px 22px;border-radius:999px;font-weight:500;box-shadow:var(--shadow2);transition:transform .35s;z-index:30;white-space:nowrap}
+.toast.show{transform:translate(-50%,0)}
+@media (max-width:700px){.nav{flex-wrap:wrap;gap:10px}.search{order:3;flex-basis:100%;max-width:none}.login{padding:7px 18px}.banner{height:210px;border-radius:18px}.slide .big{display:none}.nav a.link.hide{display:none}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.img{height:110px;font-size:60px}.promo{padding:22px}}
+.img{height:150px;background:radial-gradient(ellipse at 50% 85%,rgba(120,130,190,.22),transparent 65%),radial-gradient(circle at 50% 35%,var(--card),var(--chip))}.img svg{width:100%;height:100%;filter:drop-shadow(0 6px 6px rgba(20,25,60,.18))}.big svg{width:clamp(110px,19vw,220px);height:auto;filter:drop-shadow(0 16px 18px rgba(0,0,0,.35))}
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:24px;overflow:hidden;cursor:pointer;background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.22),transparent 55%),linear-gradient(135deg,#1d2bd8,#5b21b6 55%,#be185d);transition:opacity .6s,visibility .6s}
+#splash.hide{opacity:0;visibility:hidden}
+#splash>*{position:relative;z-index:1}
+.sp-gift{font-size:84px;animation:float 2s ease-in-out infinite;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+.sp-tag{background:rgba(255,255,255,.2);backdrop-filter:blur(6px);padding:6px 18px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:2px;margin:6px 0 4px}
+.sp-off{font-size:clamp(64px,18vw,130px);font-weight:800;line-height:1.05;letter-spacing:-3px;background:linear-gradient(#fff,#ffd60a);-webkit-background-clip:text;background-clip:text;color:transparent;animation:pulse 1s ease-in-out infinite}
+.sp-sub{font-size:clamp(15px,3.6vw,22px);font-weight:500;margin:2px 0 0}
+.sp-code{margin-top:16px;border:2px dashed rgba(255,255,255,.7);border-radius:12px;padding:8px 20px;font-weight:700;letter-spacing:2px}
+.sp-bar{width:min(300px,70vw);height:6px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:28px}
+.sp-bar i{display:block;height:100%;background:var(--yellow);width:0;animation:fill 2s linear forwards}
+.sp-skip{margin-top:10px;font-size:12px;opacity:.8}
+.conf{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall linear infinite;z-index:0}
+@keyframes fill{to{width:100%}}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.slides,.slide .big{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="splash" role="dialog" aria-label="Special offer">
+  <div class="sp-gift">🎁</div>
+  <div class="sp-tag">★ SPECIAL OFFER ★</div>
+  <div class="sp-off">80% OFF</div>
+  <p class="sp-sub">on mobiles, fashion &amp; home — today only!</p>
+  <div class="sp-code">USE CODE: FLIP100</div>
+  <div class="sp-bar"><i></i></div>
+  <div class="sp-skip">Tap to skip →</div>
+</div>
+<header>
+  <div class="nav">
+    <a class="logo" href="#top">e<i>commerce</i><small>Explore <b>Plus ✦</b></small></a>
+    <div class="search"><input type="text" placeholder="Search for products, brands and more"><button aria-label="Search">🔍</button></div>
+    <a class="login" href="#top">Login</a>
+    <a class="link hide" href="#top">Become a Seller</a>
+    <a class="link cart" href="#top">🛒 Cart<b id="count">0</b></a>
+  </div>
+</header>
+
+<nav class="cats"><div>
+  <a class="cat" href="#top"><span>📱</span>Mobiles</a>
+  <a class="cat" href="#top"><span>💻</span>Laptops</a>
+  <a class="cat" href="#fashion"><span>👕</span>Fashion</a>
+  <a class="cat" href="#top"><span>🏠</span>Home</a>
+  <a class="cat" href="#top"><span>📺</span>Appliances</a>
+  <a class="cat" href="#top"><span>🧸</span>Toys</a>
+  <a class="cat" href="#deals"><span>🎧</span>Electronics</a>
+  <a class="cat" href="#top"><span>🛒</span>Grocery</a>
+  <a class="cat" href="#top"><span>✈️</span>Travel</a>
+</div></nav>
+
+<main id="top">
+  <div class="banner"><div class="slides">
+    <div class="slide s1"><div><span class="tag">⚡ LIMITED TIME</span><h2>Big Billion Sale</h2><p>Up to 80% off on mobiles &amp; electronics</p><a class="btn" href="#deals">Shop Now →</a></div><div class="big">📱</div></div>
+    <div class="slide s2"><div><span class="tag">🔥 TRENDING</span><h2>Fashion Fiesta</h2><p>Min 50% off on top brands</p><a class="btn" href="#fashion">Explore →</a></div><div class="big">👗</div></div>
+    <div class="slide s3"><div><span class="tag">🏡 NEW ARRIVALS</span><h2>Home Makeover</h2><p>Furniture &amp; decor starting at ₹299</p><a class="btn" href="#deals">View Deals →</a></div><div class="big">🛋️</div></div>
+  </div></div>
+
+  <div class="perks">
+    <div><span>🚚</span><p style="margin:0">Free Delivery<small>On orders above ₹499</small></p></div>
+    <div><span>🔁</span><p style="margin:0">Easy Returns<small>7-day hassle-free</small></p></div>
+    <div><span>🔒</span><p style="margin:0">Secure Payments<small>100% protected</small></p></div>
+    <div><span>☎️</span><p style="margin:0">24×7 Support<small>We’re always here</small></p></div>
+  </div>
+
+  <section class="box" id="deals">
+    <h3><em>Best of Electronics</em> <a href="#deals">VIEW ALL</a></h3>
+    <div class="grid">
+      <div class="p"><span class="badge">31% OFF</span><button class="heart" aria-label="Wishlist">♥</button><div class="img">📱</div><h4>Galaxy Nova 5G</h4><div class="off">Up to 30% off</div><div class="row"><div class="price">₹17,999<s>₹25,999</s></div><span class="rate">4.4 ★</span></div><button class="add">Add to Cart</button></div>
+      <div class="p"><span class="badge">29% OFF</span><button class="heart" aria-label="Wishlist">♥</button><div class="img">💻</div><h4>UltraBook 14 Laptop</h4><div class="off">From ₹39,990</div><div class="row"><div class="price">₹42,490<s>₹59,990</s></div><span class="rate">4.2 ★</span></div><button class="add">Add to Cart</button></div>
+      <div class="p"><span class="badge">63% OFF</span><button class="heart" aria-label="Wishlist">♥</button><div class="img">🎧</div><h4>BassPro Headphones</h4><div class="off">Min 60% off</div><div class="row"><div class="price">₹1,299<s>₹3,499</s></div><span class="rate">4.1 ★</span></div><button class="add">Add to Cart</button></div>
+      <div class="p"><span class="badge">70% OFF</span><button class="heart" aria-label="Wishlist">♥</button><div class="img">⌚</div><h4>FitBand Smartwatch</h4><div class="off">Up to 70% off</div><div class="row"><div class="price">₹1,799<s>₹5,999</s></div><span class="rate">4.0 ★</span></div><button class="add">Add to Cart</button></div>
+      <div class="p"><span class="badge">21% OFF</span><button class="heart" aria-label="Wishlist">♥</button><div class="img">📷</div><h4>SnapCam Mirrorless</h4><div class="off">Special price</div><div class="row"><div class="price">₹48,999<s>₹62,000</s></div><span class="rate">4.6 ★</span></div><button class="add">Add to Cart</button></div>
+      <div class="p"><span class="badge">42% OFF</span><button class="heart" aria-label="Wishlist">♥</button><div class="img">📺</div><h4>Vision 43″ Smart TV</h4><div class="off">From ₹18,999</div><div class="row"><div class="price">₹21,499<s>₹36,999</s></div><span class="rate">4.3 ★</span></div><button class="add">Add to Cart</button></div>
+    </div>
+  </section>
+
+  <section class="box" id="fashion">
+    <h3><em>Top Picks in Fashion</em> <a href="#fashion">VIEW ALL</a></h3>
+    <div class="grid">
+      <div class="p"><span class="badge">63% OFF</span><button class="heart" aria-label="Wishlist">♥</button><div class="img">👕</div><h4>Cotton T-Shirts</h4><div class="off">Min 50% off</div><div class="row"><div class="price">₹299<s>₹799</s></div><span class="rate">4.3 ★</span></div><button class="add">Add to Cart</button></div>
+      <div class="p"><span class="badge">64% OFF</span><button class="heart" aria-label="Wishlist">♥</button><div class="img">👟</div><h4>Running Shoes</h4><div class="off">Up to 65% off</div><div class="row"><div class="price">₹899<s>₹2,499</s></div><span class="rate">4.2 ★</span></div><button class="add">Add to Cart</button></div>
+      <div class="p"><span class="badge">66% OFF</span><button class="heart" aria-label="Wishlist">♥</button><div class="img">👜</div><h4>Leather Handbags</h4><div class="off">From ₹499</div><div class="row"><div class="price">₹649<s>₹1,899</s></div><span class="rate">4.0 ★</span></div><button class="add">Add to Cart</button></div>
+      <div class="p"><span class="badge">73% OFF</span><button class="heart" aria-label="Wishlist">♥</button><div class="img">🕶️</div><h4>Aviator Sunglasses</h4><div class="off">Min 70% off</div><div class="row"><div class="price">₹349<s>₹1,299</s></div><span class="rate">4.1 ★</span></div><button class="add">Add to Cart</button></div>
+      <div class="p"><span class="badge">63% OFF</span><button class="heart" aria-label="Wishlist">♥</button><div class="img">👗</div><h4>Women’s Kurtis</h4><div class="off">Under ₹599</div><div class="row"><div class="price">₹449<s>₹1,199</s></div><span class="rate">4.4 ★</span></div><button class="add">Add to Cart</button></div>
+      <div class="p"><span class="badge">75% OFF</span><button class="heart" aria-label="Wishlist">♥</button><div class="img">🎒</div><h4>Laptop Backpacks</h4><div class="off">Up to 75% off</div><div class="row"><div class="price">₹499<s>₹1,999</s></div><span class="rate">4.2 ★</span></div><button class="add">Add to Cart</button></div>
+    </div>
+  </section>
+
+  <div class="promo">
+    <div><h3>Get ₹100 off your first order 🎁</h3><p>Join ecommerce Plus for early access to sales.</p></div>
+    <form onsubmit="return false"><input type="email" placeholder="Enter your email"><button type="button" id="sub">Subscribe</button></form>
+  </div>
+</main>
+
+<footer>
+  <div class="in">
+    <div><h5>ABOUT</h5><a href="#top">Contact Us</a><a href="#top">About Us</a><a href="#top">Careers</a><a href="#top">Press</a></div>
+    <div><h5>HELP</h5><a href="#top">Payments</a><a href="#top">Shipping</a><a href="#top">Cancellation</a><a href="#top">FAQ</a></div>
+    <div><h5>POLICY</h5><a href="#top">Return Policy</a><a href="#top">Terms of Use</a><a href="#top">Security</a><a href="#top">Privacy</a></div>
+    <div><h5>SOCIAL</h5><a href="#top">Facebook</a><a href="#top">Instagram</a><a href="#top">YouTube</a><a href="#top">X</a></div>
+  </div>
+  <div class="copy">© 2026 ecommerce. A demo page built with HTML and CSS only.</div>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+var L=function(id,a,b){return '<linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>'};
+var defs='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+L('gMetal','#5b6475','#0f172a')+L('gScr','#38bdf8','#7c3aed')+L('gScr2','#7dd3fc','#1d4ed8')+L('gSilver','#f9fafb','#9ca3af')+L('gRed','#fb7185','#9f1239')+L('gOrange','#fdba74','#c2410c')+L('gBlue','#60a5fa','#1e3a8a')+L('gTee','#2dd4bf','#0f766e')+L('gBrown','#c2763a','#451a03')+L('gGold','#fef3c7','#b45309')+L('gLensS','#4b5563','#78350f')+L('gPink','#f9a8d4','#9d174d')+'<radialGradient id="gLens" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1e1b4b"/></radialGradient><radialGradient id="gSh"><stop offset="0" stop-color="#0f172a" stop-opacity=".4"/><stop offset="1" stop-color="#0f172a" stop-opacity="0"/></radialGradient></defs></svg>';
+document.body.insertAdjacentHTML('afterbegin',defs);
+var sp=document.getElementById('splash'),cols=['#ffd60a','#ff6a1a','#fff','#22d3ee','#f472b6'];
+document.documentElement.style.overflow='hidden';
+for(var i=0;i<22;i++){var d=document.createElement('span');d.className='conf';d.style.left=(Math.random()*100)+'%';d.style.background=cols[i%5];d.style.animationDuration=(1.6+Math.random()*1.8)+'s';d.style.animationDelay=(-Math.random()*3)+'s';sp.appendChild(d)}
+var done=false;function closeSplash(){if(done)return;done=true;sp.classList.add('hide');document.documentElement.style.overflow='';setTimeout(function(){sp.remove()},700)}
+setTimeout(closeSplash,2000);sp.addEventListener('click',closeSplash);
+var sh='<ellipse cx="60" cy="108" rx="38" ry="6" fill="url(#gSh)"/>';
+var S=function(x){return '<svg viewBox="0 0 120 120" role="img">'+sh+x+'</svg>'};
+var I={
+phone:S('<rect x="37" y="11" width="46" height="94" rx="10" fill="url(#gMetal)"/><rect x="40.5" y="14.5" width="39" height="87" rx="7.5" fill="url(#gScr)"/><circle cx="60" cy="64" r="13" fill="#fff" opacity=".18"/><path d="M40.5 44L79.5 24v-2a7.5 7.5 0 0 0-7.5-7.5H48A7.5 7.5 0 0 0 40.5 22z" fill="#fff" opacity=".2"/><rect x="52" y="17" width="16" height="4" rx="2" fill="#0b1020"/><rect x="48" y="90" width="24" height="3" rx="1.5" fill="#fff" opacity=".7"/><rect x="83" y="36" width="2" height="14" rx="1" fill="#94a3b8"/>'),
+laptop:S('<path d="M24 24h72a4 4 0 0 1 4 4v52H20V28a4 4 0 0 1 4-4z" fill="url(#gMetal)"/><rect x="25" y="29" width="70" height="46" rx="1.5" fill="url(#gScr)"/><path d="M25 64L68 29h27L55 75H25z" fill="#fff" opacity=".14"/><circle cx="60" cy="52" r="9" fill="#fff" opacity=".2"/><path d="M8 82h104l-5 13a4 4 0 0 1-4 3H17a4 4 0 0 1-4-3z" fill="url(#gSilver)"/><rect x="50" y="83" width="20" height="3" rx="1.5" fill="#9ca3af"/>'),
+hp:S('<path d="M26 70V58a34 34 0 0 1 68 0v12" fill="none" stroke="url(#gMetal)" stroke-width="7" stroke-linecap="round"/><path d="M30 58a30 30 0 0 1 60 0" fill="none" stroke="#fff" stroke-width="1.5" opacity=".3"/><rect x="15" y="62" width="24" height="40" rx="12" fill="url(#gRed)"/><rect x="81" y="62" width="24" height="40" rx="12" fill="url(#gRed)"/><rect x="31" y="66" width="9" height="32" rx="4.5" fill="#111827"/><rect x="80" y="66" width="9" height="32" rx="4.5" fill="#111827"/><ellipse cx="23" cy="76" rx="3" ry="9" fill="#fff" opacity=".4"/><ellipse cx="97" cy="76" rx="3" ry="9" fill="#fff" opacity=".4"/>'),
+watch:S('<rect x="42" y="4" width="36" height="34" rx="8" fill="url(#gMetal)"/><rect x="42" y="82" width="36" height="34" rx="8" fill="url(#gMetal)"/><rect x="34" y="28" width="52" height="64" rx="15" fill="url(#gSilver)"/><rect x="38" y="32" width="44" height="56" rx="12" fill="#0b1020"/><circle cx="60" cy="54" r="14" fill="none" stroke="#22c55e" stroke-width="4" stroke-dasharray="60 28" transform="rotate(-90 60 54)"/><text x="60" y="59" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Arial">72</text><rect x="50" y="74" width="20" height="3" rx="1.5" fill="#f43f5e"/><path d="M38 42L82 32v4L38 58z" fill="#fff" opacity=".14"/><rect x="86" y="46" width="4" height="12" rx="2" fill="#9ca3af"/>'),
+cam:S('<path d="M44 28h14l4 8h36a6 6 0 0 1 6 6v46a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6V42a6 6 0 0 1 6-6h18z" fill="url(#gMetal)"/><rect x="16" y="56" width="88" height="26" fill="#0f172a" opacity=".45"/><circle cx="60" cy="64" r="27" fill="url(#gSilver)"/><circle cx="60" cy="64" r="22" fill="#0b1020"/><circle cx="60" cy="64" r="16" fill="url(#gLens)"/><circle cx="53" cy="57" r="5" fill="#fff" opacity=".75"/><circle cx="68" cy="72" r="2.5" fill="#fff" opacity=".4"/><rect x="24" y="42" width="14" height="7" rx="2" fill="#e5e7eb"/><circle cx="92" cy="46" r="3" fill="#ef4444"/>'),
+tv:S('<rect x="8" y="20" width="104" height="66" rx="4" fill="url(#gMetal)"/><rect x="11" y="23" width="98" height="58" fill="url(#gScr2)"/><circle cx="42" cy="46" r="9" fill="#fde047"/><path d="M11 81V66l30-18 24 16 18-10 26 18v9z" fill="#0f766e"/><path d="M11 66L72 23h37L58 81H11z" fill="#fff" opacity=".14"/><path d="M52 86h16l3 12H49z" fill="url(#gSilver)"/><rect x="34" y="98" width="52" height="5" rx="2.5" fill="url(#gSilver)"/>'),
+tee:S('<path d="M42 14L14 30l10 22 12-6v56h48V46l12 6 10-22-28-16c-3 8-10 12-18 12s-15-4-18-12z" fill="url(#gTee)"/><path d="M42 14c3 8 10 12 18 12s15-4 18-12c-3 5-10 9-18 9s-15-4-18-9z" fill="#042f2e" opacity=".35"/><path d="M38 64c8 6 8 22 3 40M82 64c-6 8-5 20-2 40" stroke="#042f2e" stroke-width="6" opacity=".1" fill="none"/><circle cx="60" cy="62" r="9" fill="#fff" opacity=".85"/><path d="M24 52l-10-22" stroke="#fff" opacity=".3" stroke-width="2"/>'),
+shoe:S('<path d="M10 74c0-7 3-9 8-11l17-6c2-3 3-6 3-9 7 5 14 3 19 10 6 7 22 8 34 15 5 3 7 8 7 12v4H10z" fill="url(#gOrange)"/><path d="M8 82c0-4 3-6 7-6h94c6 0 9 3 9 7v6c0 4-3 6-6 6H14c-4 0-6-3-6-6z" fill="#f9fafb"/><path d="M8 90h112v1c0 3-3 5-6 5H14c-4 0-6-2-6-5z" fill="#94a3b8" opacity=".55"/><path d="M44 50l6 8M52 54l6 8M60 58l6 8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M26 76c24-6 56-2 86 6" stroke="#fff" stroke-width="3" fill="none" opacity=".75"/>'),
+bag:S('<path d="M40 46c0-28 40-28 40 0" fill="none" stroke="url(#gBrown)" stroke-width="6"/><path d="M18 44h84l8 54a6 6 0 0 1-6 7H16a6 6 0 0 1-6-7z" fill="url(#gBrown)"/><path d="M18 44h84l3 22H15z" fill="#fff" opacity=".12"/><path d="M15 66h90" stroke="#2a1002" opacity=".45"/><path d="M14 70h92" stroke="#fde68a" opacity=".4" stroke-dasharray="3 3"/><rect x="51" y="58" width="18" height="15" rx="3" fill="url(#gGold)"/><circle cx="60" cy="65" r="2.2" fill="#78350f"/><path d="M24 52l-3 40" stroke="#fff" opacity=".22" stroke-width="3" stroke-linecap="round"/>'),
+sun:S('<path d="M12 38h44c0 24-10 44-22 44S12 62 12 38z" fill="url(#gLensS)" stroke="url(#gGold)" stroke-width="3"/><path d="M64 38h44c0 24-10 44-22 44S64 62 64 38z" fill="url(#gLensS)" stroke="url(#gGold)" stroke-width="3"/><path d="M56 38q4-7 8 0" fill="none" stroke="url(#gGold)" stroke-width="3"/><path d="M12 38H5M108 38h7" stroke="url(#gGold)" stroke-width="3" stroke-linecap="round"/><path d="M18 44h22L24 68c-4-6-6-14-6-24zM70 44h22L76 68c-4-6-6-14-6-24z" fill="#fff" opacity=".22"/>'),
+kurti:S('<path d="M44 8c3 9 29 9 32 0l14 14-8 16 8 70H30l8-70-8-16z" fill="url(#gPink)"/><path d="M44 8c3 12 29 12 32 0-3 6-9 8-16 8s-13-2-16-8z" fill="#500724" opacity=".35"/><path d="M60 18v50" stroke="#fde68a" stroke-width="2" stroke-dasharray="2 3"/><path d="M36 52h48" stroke="url(#gGold)" stroke-width="4"/><path d="M34 98h52" stroke="url(#gGold)" stroke-width="3"/><path d="M40 36c-2 22-4 44-6 66" stroke="#fff" opacity=".25" stroke-width="4" fill="none" stroke-linecap="round"/>'),
+pack:S('<path d="M36 30c0-15 11-20 24-20s24 5 24 20" fill="none" stroke="#1e3a8a" stroke-width="5"/><rect x="26" y="24" width="68" height="82" rx="26" fill="url(#gBlue)"/><rect x="36" y="66" width="48" height="32" rx="10" fill="#1e40af"/><path d="M36 80h48" stroke="#93c5fd" stroke-width="2"/><rect x="52" y="72" width="16" height="4" rx="2" fill="#e5e7eb"/><path d="M44 46h32" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/><path d="M38 34c-6 20-4 40 0 56" stroke="#fff" opacity=".28" stroke-width="4" fill="none" stroke-linecap="round"/>'),
+sofa:S('<rect x="18" y="26" width="84" height="44" rx="16" fill="url(#gOrange)"/><rect x="6" y="50" width="24" height="42" rx="12" fill="url(#gOrange)"/><rect x="90" y="50" width="24" height="42" rx="12" fill="url(#gOrange)"/><rect x="26" y="58" width="68" height="30" rx="10" fill="#fb923c"/><path d="M60 58v30" stroke="#9a3412" opacity=".45"/><rect x="16" y="92" width="6" height="12" rx="2" fill="#431407"/><rect x="98" y="92" width="6" height="12" rx="2" fill="#431407"/><path d="M28 34h40" stroke="#fff" opacity=".3" stroke-width="4" stroke-linecap="round"/>')
+};
+var M={'Galaxy Nova 5G':'phone','UltraBook 14 Laptop':'laptop','BassPro Headphones':'hp','FitBand Smartwatch':'watch','SnapCam Mirrorless':'cam','Vision 43″ Smart TV':'tv','Cotton T-Shirts':'tee','Running Shoes':'shoe','Leather Handbags':'bag','Aviator Sunglasses':'sun','Women’s Kurtis':'kurti','Laptop Backpacks':'pack'};
+document.querySelectorAll('.p').forEach(function(p){var k=M[p.querySelector('h4').textContent.trim()];if(k)p.querySelector('.img').innerHTML=I[k]});
+[['.s1','phone'],['.s2','kurti'],['.s3','sofa']].forEach(function(a){var e=document.querySelector(a[0]+' .big');if(e)e.innerHTML=I[a[1]]});
+})();
+</script>
+<script>
+(function(){
+  var n=0,c=document.getElementById('count'),t=document.getElementById('toast'),tm;
+  function toast(m){t.textContent=m;t.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('show')},1800)}
+  document.querySelectorAll('.add').forEach(function(b){b.addEventListener('click',function(){
+    n++;c.textContent=n;c.classList.add('pop');setTimeout(function(){c.classList.remove('pop')},250);
+    toast('✓ '+b.closest('.p').querySelector('h4').textContent+' added to cart')})});
+  document.querySelectorAll('.heart').forEach(function(h){h.addEventListener('click',function(){h.classList.toggle('on')})});
+  document.getElementById('sub').addEventListener('click',function(){toast('🎉 Thanks for subscribing!')});
+})();
+</script>
+</body>
+</html>
